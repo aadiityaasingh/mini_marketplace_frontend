@@ -109,7 +109,7 @@ function Register() {
 
             <input
               type="email"
-              placeholder="student@apex.edu"
+              placeholder={INSTITUTION.emailPlaceholder || "student@risu.ac.in"}
               autoComplete="email"
               className={inputClass}
               {...register("email", {

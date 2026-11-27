@@ -540,7 +540,7 @@ export default function ProductDetails() {
                 <div>
                   <p className="text-xs uppercase font-semibold text-slate-400">Campus Location</p>
                   <p className="mt-1 font-semibold text-slate-800">
-                    {product.location || "Apex Tech Campus"}
+                    {product.location || (INSTITUTION.shortName + " Campus")}
                   </p>
                 </div>
 

@@ -1,78 +1,78 @@
 // Centralized Institution & Marketplace Branding Configuration
-// To rebrand this marketplace for any college or university, simply edit this configuration file.
+// Configured specifically for Rungta International Skills University (RISU), Chhattisgarh
 
 export const INSTITUTION = {
   // Core Identity
-  name: "Apex Institute of Technology",
-  shortName: "Apex Tech",
-  acronym: "AIT",
-  marketplaceName: "Apex Campus Marketplace",
-  tagline: "Official Peer-to-Peer Student Exchange & Marketplace",
-  subTagline: "Buy, sell, rent, and exchange textbooks, electronics, cycles, and lab gear directly with verified campus peers.",
-  domain: "apex.edu",
-  emailPlaceholder: "student.id@apex.edu",
-  supportEmail: "campusmarket@apex.edu",
+  name: "Rungta International Skills University",
+  shortName: "Rungta Skills University",
+  acronym: "RISU",
+  campusCity: "Bhilai, Chhattisgarh",
+  marketplaceName: "RISU Campus Marketplace",
+  tagline: "Official Peer-to-Peer Student Exchange · Rungta University, Chhattisgarh",
+  subTagline: "Buy, sell, rent, and exchange textbooks, engineering drafters, lab aprons, electronics, cycles, and hostel essentials across the Rungta Bhilai Campus.",
+  domain: "risu.ac.in",
+  alternateDomain: "rungta.ac.in",
+  emailPlaceholder: "student@risu.ac.in",
+  supportEmail: "market@risu.ac.in",
 
-  // Theme & Visual Identity
+  // Theme & Visual Identity (Deep Navy, Royal Blue & Electric Cyan / Golden Accents)
   theme: {
     primaryNavy: "#0a0f1d",
     secondaryNavy: "#0f172a",
-    slateCard: "#1e293b",
+    royalBlue: "#1d4ed8",
     electricCyan: "#06b6d4",
     cyanGlow: "#22d3ee",
-    cyanHover: "#0891b2",
     accentGradient: "from-cyan-500 to-blue-600",
     navyGradient: "from-slate-950 via-slate-900 to-slate-950",
   },
 
-  // Predefined Campus Locations (available in listing autocomplete & filters)
+  // Predefined Campus Locations in Rungta Educational Campus (Kohka-Kurud Road, Bhilai, CG)
   locations: [
-    "Central Library",
-    "Tech Innovation Park",
-    "Main Academic Block (MAB)",
-    "Student Activity Center (SAC)",
-    "Hostel Block A (Aryabhata)",
-    "Hostel Block B (Bhaskara)",
-    "Hostel Block C (Ramanujan)",
-    "Hostel Block D (Kalpana Chawla)",
-    "Hostel Block E (Gargi)",
-    "Campus Cafeteria & Food Court",
-    "Sports Complex & Gymnasium",
-    "Main Gate Security Plaza",
+    "Central Library (Rungta Campus)",
+    "Rungta Innovation & Incubation Hub",
+    "Main Academic Block (Engineering & CS)",
+    "Faculty of Pharmaceutical Sciences",
+    "School of Vocational Skills & Healthcare",
+    "Management & Commerce Block",
+    "Boys Hostel Block A (Kohka Campus)",
+    "Boys Hostel Block B (Kurud Wing)",
+    "Girls Hostel (Campus Residence)",
+    "Central Cafeteria & Student Food Court",
+    "Rungta Sports Arena & Grounds",
+    "Main Gate Security Plaza (Kohka-Kurud Rd)",
+    "Day Scholar (Bhilai / Durg / Raipur)",
   ],
 
-  // Academic Departments
+  // Academic Schools & Departments at RISU
   departments: [
-    "Computer Science & Engineering",
-    "Information Technology",
-    "Artificial Intelligence & Data Science",
-    "Electronics & Communication Engineering",
+    "Computer Science & Engineering (AI/ML, Data Science, Cyber)",
+    "Information Technology & Computer Applications (BCA/MCA)",
+    "Mechanical & Automation Engineering",
+    "Civil & Infrastructure Engineering",
     "Electrical & Electronics Engineering",
-    "Mechanical Engineering",
-    "Civil Engineering",
-    "Chemical & Materials Engineering",
-    "Biotechnology & Biomedical",
-    "School of Management & Business",
-    "Design & Creative Media",
-    "Pure & Applied Sciences",
+    "Electronics & Telecommunication",
+    "Faculty of Pharmaceutical Sciences (B.Pharm/M.Pharm)",
+    "Faculty of Management & Commerce (BBA/MBA/B.Com)",
+    "School of Vocational Skills & Applied Tech",
+    "Biotechnology & Health Sciences",
+    "School of Design, Animation & Media",
+    "Applied Sciences & Humanities",
   ],
 
-  // Student Hostels / Residence Halls
+  // Student Hostels & Residential Wings
   hostels: [
-    "Block A - Aryabhata Hall",
-    "Block B - Bhaskara Hall",
-    "Block C - Ramanujan Hall",
-    "Block D - Kalpana Chawla Hall",
-    "Block E - Gargi Hall",
-    "Postgraduate Tech Quarters",
-    "Day Scholar / Off-Campus",
+    "Boys Hostel - Kohka Campus (Block 1)",
+    "Boys Hostel - Kurud Wing (Block 2)",
+    "Girls Hostel - On-Campus Wing",
+    "PG Scholars & Interns Quarters",
+    "Day Scholar (Bhilai / Durg / Raipur)",
   ],
 
-  // Trust Badges & Metrics
+  // Campus Trust Pillars
   highlights: [
-    { label: "Verified Students", value: "100%", desc: "Campus email authentication" },
-    { label: "Zero Commission", value: "0%", desc: "100% peer-to-peer exchange" },
-    { label: "Safe Meetups", value: "Campus", desc: "Designated university landmarks" },
+    { label: "Verified Students", value: "100%", desc: "Rungta University student auth" },
+    { label: "Zero Commission", value: "0%", desc: "Direct peer-to-peer deals" },
+    { label: "Safe Handovers", value: "Campus", desc: "Designated Bhilai meetup spots" },
     { label: "Instant Chat", value: "Live", desc: "Real-time socket messaging" },
   ],
 };
