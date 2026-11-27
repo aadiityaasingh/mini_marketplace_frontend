@@ -1,27 +1,28 @@
+import { INSTITUTION } from "../config/institution";
+
 export const CATEGORIES = [
-  { value: "books", label: "Books & Notes", icon: "📚", color: "indigo" },
+  { value: "books", label: "Books & Notes", icon: "📚", color: "cyan" },
   { value: "electronics", label: "Electronics & Gadgets", icon: "💻", color: "blue" },
   { value: "hostel-essentials", label: "Hostel Essentials", icon: "🛏️", color: "amber" },
   { value: "cycles", label: "Cycles & Mobility", icon: "🚲", color: "emerald" },
   { value: "stationery", label: "Stationery & Supplies", icon: "📐", color: "teal" },
-  { value: "lab-equipment", label: "Lab Equipment", icon: "🔬", color: "purple" },
+  { value: "lab-equipment", label: "Lab Equipment", icon: "🔬", color: "sky" },
   { value: "clothing", label: "Clothing & Merch", icon: "👕", color: "rose" },
   { value: "furniture", label: "Furniture & Storage", icon: "🛋️", color: "orange" },
   { value: "sports", label: "Sports & Fitness", icon: "⚽", color: "green" },
   { value: "other", label: "Other Essentials", icon: "📦", color: "slate" },
 ];
 
-export const CAMPUS_LOCATIONS = [
+export const CAMPUS_LOCATIONS = INSTITUTION?.locations || [
+  "Central Library",
+  "Tech Innovation Park",
+  "Main Academic Block",
+  "Student Activity Center",
   "Hostel Block A",
   "Hostel Block B",
   "Hostel Block C",
-  "Girls Hostel",
-  "Academic Block 1",
-  "Academic Block 2",
-  "Central Library",
-  "Student Center / Mess",
+  "Campus Cafeteria",
   "Sports Complex",
-  "Off-Campus / Day Scholar",
 ];
 
 export const CONDITIONS = [

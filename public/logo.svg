@@ -1,0 +1,53 @@
+<svg width="64" height="64" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="apexGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#06b6d4" />
+      <stop offset="50%" stopColor="#0ea5e9" />
+      <stop offset="100%" stopColor="#2563eb" />
+    </linearGradient>
+    <linearGradient id="apexGrad2" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stopColor="#0a0f1d" />
+      <stop offset="100%" stopColor="#1e293b" />
+    </linearGradient>
+    <linearGradient id="apexGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.8" />
+      <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.2" />
+    </linearGradient>
+  </defs>
+
+  <!-- Hexagonal Shield Background -->
+  <polygon
+    points="24,3 43,13 43,35 24,45 5,35 5,13"
+    fill="url(#apexGrad2)"
+    stroke="url(#apexGrad1)"
+    strokeWidth="2.5"
+    strokeLinejoin="round"
+  />
+
+  <!-- Inner Tech Ring & Grid -->
+  <polygon
+    points="24,9 37,17 37,31 24,39 11,31 11,17"
+    fill="none"
+    stroke="url(#apexGlow)"
+    strokeWidth="1.2"
+    strokeDasharray="2 2"
+    strokeLinejoin="round"
+  />
+
+  <!-- Futuristic Stylized "A" / Apex Chevron -->
+  <path
+    d="M24 13L34 32H28L24 24L20 32H14L24 13Z"
+    fill="url(#apexGrad1)"
+  />
+
+  <!-- Central Tech Spark / Node -->
+  <circle cx="24" cy="24" r="2.8" fill="#ffffff" />
+  <circle cx="24" cy="24" r="4.2" stroke="#22d3ee" strokeWidth="1" fill="none" opacity="0.8" />
+
+  <!-- Circuit Nodes on vertices -->
+  <circle cx="24" cy="3" r="2" fill="#22d3ee" />
+  <circle cx="43" cy="13" r="2" fill="#0ea5e9" />
+  <circle cx="43" cy="35" r="2" fill="#38bdf8" />
+  <circle cx="5" cy="13" r="2" fill="#0ea5e9" />
+  <circle cx="5" cy="35" r="2" fill="#38bdf8" />
+</svg>

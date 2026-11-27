@@ -1,3 +1,6 @@
+import Logo from "../components/Logo";
+import Navbar from "../components/Navbar";
+import { INSTITUTION } from "../config/institution";
 
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -13,7 +16,7 @@ import {
 } from "../constants/marketplace";
 
 const inputClass =
-  "mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100";
+  "mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 outline-none focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100";
 
 function EditListing() {
   const { id } = useParams();
@@ -185,7 +188,7 @@ function EditListing() {
         </p>
         <Link
           to="/login"
-          className="mt-5 inline-block rounded-xl bg-indigo-600 px-5 py-3 text-white"
+          className="mt-5 inline-block rounded-xl bg-cyan-600 px-5 py-3 text-white"
         >
           Go to login
         </Link>
@@ -203,7 +206,7 @@ function EditListing() {
         <h1 className="text-2xl font-bold">Listing unavailable</h1>
         <Link
           to="/my-listings"
-          className="mt-4 inline-block text-indigo-600"
+          className="mt-4 inline-block text-cyan-600"
         >
           Back to My Listings
         </Link>
@@ -217,14 +220,11 @@ function EditListing() {
         <div className="flex items-center justify-between">
           <Link
             to="/my-listings"
-            className="text-sm font-semibold text-indigo-600 hover:text-indigo-800"
+            className="text-sm font-semibold text-cyan-600 hover:text-cyan-700"
           >
             ← Back to My Listings
           </Link>
-          <Link to="/" className="flex items-center gap-2 text-sm font-bold text-slate-700 hover:text-indigo-600">
-            <img src="/logo.png" alt="MIT Mini Market Logo" className="h-6 w-6 object-contain" />
-            <span>MIT Mini Market</span>
-          </Link>
+          <Logo size="sm" />
         </div>
 
         <section className="mt-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-9">
@@ -446,7 +446,7 @@ function EditListing() {
             <button
               type="submit"
               disabled={saving}
-              className="w-full rounded-xl bg-indigo-600 px-5 py-3 font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+              className="w-full rounded-xl bg-cyan-600 px-5 py-3 font-semibold text-white hover:bg-cyan-700 disabled:opacity-60"
             >
               {saving ? "Saving changes..." : "Save Changes"}
             </button>

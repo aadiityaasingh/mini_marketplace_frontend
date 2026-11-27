@@ -1,3 +1,5 @@
+import Navbar from "../components/Navbar";
+import { INSTITUTION } from "../config/institution";
 /* eslint-disable react-hooks/set-state-in-effect */
 import { useEffect, useState, useCallback } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
@@ -307,7 +309,7 @@ export default function AdminDashboard() {
         </p>
         <Link
           to="/"
-          className="mt-6 rounded-xl bg-indigo-600 px-5 py-2.5 font-semibold text-white hover:bg-indigo-700"
+          className="mt-6 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 shadow-md shadow-cyan-500/20 px-5 py-2.5 font-semibold text-white hover:from-cyan-500 hover:to-blue-500"
         >
           Return to Marketplace
         </Link>
@@ -317,41 +319,7 @@ export default function AdminDashboard() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800">
-      {/* Top Admin Navbar */}
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
-          <div className="flex items-center gap-3">
-            <Link to="/" className="flex items-center gap-2 text-xl font-extrabold text-indigo-700">
-              <img src="/logo.png" alt="MIT Mini Market Logo" className="h-8 w-8 object-contain" />
-              <span>MIT Mini Market</span>
-            </Link>
-            <span className="rounded-full bg-indigo-100 px-3 py-0.5 text-xs font-black uppercase tracking-wider text-indigo-700">
-              Admin Panel
-            </span>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <Link
-              to="/"
-              className="rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold hover:bg-slate-100"
-            >
-              Marketplace
-            </Link>
-            <Link
-              to="/notifications"
-              className="rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold hover:bg-slate-100"
-            >
-              🔔
-            </Link>
-            <Link
-              to="/profile"
-              className="rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold hover:bg-slate-100"
-            >
-              My Account
-            </Link>
-          </div>
-        </nav>
-      </header>
+      <Navbar activePage="/admin" />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         {/* Admin Navigation Tabs */}
@@ -391,7 +359,7 @@ export default function AdminDashboard() {
                     <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
                       Total Students
                     </span>
-                    <p className="mt-2 text-3xl font-black text-indigo-600">
+                    <p className="mt-2 text-3xl font-black text-cyan-600">
                       {stats.users.total}
                     </p>
                     <span className="mt-1 block text-xs font-semibold text-emerald-600">
@@ -488,7 +456,7 @@ export default function AdminDashboard() {
                             </div>
                             <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-slate-100">
                               <div
-                                className="h-full rounded-full bg-indigo-600"
+                                className="h-full rounded-full bg-gradient-to-r from-cyan-600 to-blue-600 shadow-md shadow-cyan-500/20"
                                 style={{ width: `${pct}%` }}
                               />
                             </div>
@@ -549,7 +517,7 @@ export default function AdminDashboard() {
                       <button
                         type="button"
                         onClick={() => setTab("reports")}
-                        className="flex-1 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-indigo-700"
+                        className="flex-1 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 shadow-md shadow-cyan-500/20 px-4 py-2.5 text-xs font-bold text-white hover:from-cyan-500 hover:to-blue-500"
                       >
                         Review Pending Reports ({stats.reports.pending})
                       </button>
@@ -579,7 +547,7 @@ export default function AdminDashboard() {
                   placeholder="Search students by name, email, department..."
                   value={userSearch}
                   onChange={(e) => setUserSearch(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                  className="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm outline-none focus:border-cyan-500 focus:ring-4 focus:ring-indigo-100"
                 />
               </div>
 
@@ -630,7 +598,7 @@ export default function AdminDashboard() {
                         <tr key={u.id} className="hover:bg-slate-50/80">
                           <td className="px-6 py-4">
                             <div className="flex items-center gap-3">
-                              <div className="h-9 w-9 shrink-0 overflow-hidden rounded-full bg-indigo-100">
+                              <div className="h-9 w-9 shrink-0 overflow-hidden rounded-full bg-cyan-100">
                                 {u.avatar ? (
                                   <img
                                     src={u.avatar}
@@ -638,7 +606,7 @@ export default function AdminDashboard() {
                                     className="h-full w-full object-cover"
                                   />
                                 ) : (
-                                  <div className="flex h-full w-full items-center justify-center bg-indigo-600 text-xs font-bold text-white">
+                                  <div className="flex h-full w-full items-center justify-center bg-gradient-to-r from-cyan-600 to-blue-600 shadow-md shadow-cyan-500/20 text-xs font-bold text-white">
                                     {getInitials(u.name)}
                                   </div>
                                 )}
@@ -646,7 +614,7 @@ export default function AdminDashboard() {
                               <div>
                                 <Link
                                   to={`/users/${u.id}`}
-                                  className="font-bold text-slate-900 hover:text-indigo-600"
+                                  className="font-bold text-slate-900 hover:text-cyan-600"
                                 >
                                   {u.name}
                                 </Link>
@@ -752,7 +720,7 @@ export default function AdminDashboard() {
                   placeholder="Search listings by title or description..."
                   value={listingSearch}
                   onChange={(e) => setListingSearch(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                  className="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm outline-none focus:border-cyan-500 focus:ring-4 focus:ring-indigo-100"
                 />
               </div>
 
@@ -833,7 +801,7 @@ export default function AdminDashboard() {
 
                       {/* Content */}
                       <div className="p-5">
-                        <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">
+                        <span className="text-xs font-bold uppercase tracking-wider text-cyan-600">
                           {item.category}
                         </span>
                         <h4 className="mt-1 line-clamp-1 text-base font-bold text-slate-900">
@@ -852,7 +820,7 @@ export default function AdminDashboard() {
                     <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50 px-5 py-3">
                       <Link
                         to={`/products/${item._id}`}
-                        className="text-xs font-semibold text-slate-700 hover:text-indigo-600"
+                        className="text-xs font-semibold text-slate-700 hover:text-cyan-600"
                       >
                         View Details →
                       </Link>
@@ -1008,7 +976,7 @@ export default function AdminDashboard() {
                             )}
 
                             {rep.resolutionNotes && (
-                              <div className="mt-2 rounded-xl bg-indigo-50 p-3 text-xs text-indigo-800">
+                              <div className="mt-2 rounded-xl bg-cyan-50 p-3 text-xs text-indigo-800">
                                 <span className="font-semibold">Admin Resolution: </span>
                                 {rep.resolutionNotes}
                               </div>

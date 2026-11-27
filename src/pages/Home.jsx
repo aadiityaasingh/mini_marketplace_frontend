@@ -1,3 +1,5 @@
+import Navbar from "../components/Navbar";
+import { INSTITUTION } from "../config/institution";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -252,230 +254,78 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800">
-      {/* Top Navbar */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-md">
-        <nav className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-4">
-          <Link to="/" className="flex items-center gap-2 text-xl font-extrabold text-indigo-700">
-            <img src="/logo.png" alt="MIT Mini Market Logo" className="h-10 w-10 object-contain" />
-            <span>MIT Mini Market</span>
-          </Link>
-
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-            {isAuthenticated ? (
-              <>
-                {user?.role === "admin" && (
-                  <Link
-                    to="/admin"
-                    className="flex items-center gap-1.5 rounded-xl bg-purple-600 px-3 py-1.5 text-sm font-semibold text-white shadow-xs hover:bg-purple-700"
-                  >
-                    <span>⚡</span>
-                    <span className="hidden sm:inline">Admin Panel</span>
-                  </Link>
-                )}
-
-                <Link
-                  to="/create-listing"
-                  className="rounded-xl bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-700 sm:px-4 shadow-xs"
-                >
-                  + Sell / Share
-                </Link>
-
-                <Link
-                  to="/requests"
-                  className="rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100"
-                >
-                  🤝 Requests
-                </Link>
-
-                <Link
-                  to="/chats"
-                  className="rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100"
-                >
-                  💬 Messages
-                </Link>
-
-                <Link
-                  to="/profile"
-                  className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-100"
-                >
-                  {user?.avatar ? (
-                    <img
-                      src={user.avatar}
-                      alt={user.name}
-                      className="h-6 w-6 rounded-full object-cover"
-                    />
-                  ) : (
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-indigo-600 text-xs font-bold text-white">
-                      {user?.name?.[0]?.toUpperCase() || "U"}
-                    </span>
-                  )}
-                  <span className="hidden sm:inline">Profile</span>
-                </Link>
-
-                {/* Notification Bell */}
-                <div className="relative">
-                  <button
-                    type="button"
-                    onClick={handleNotificationToggle}
-                    aria-label={`Notifications, ${unreadCount} unread`}
-                    className="relative flex items-center rounded-xl border border-slate-200 p-2 text-slate-700 hover:bg-slate-100"
-                  >
-                    <span className="text-lg">🔔</span>
-                    {unreadCount > 0 && (
-                      <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-xs font-bold text-white shadow-xs">
-                        {unreadCount > 99 ? "99+" : unreadCount}
-                      </span>
-                    )}
-                  </button>
-
-                  {notificationOpen && (
-                    <>
-                      <button
-                        type="button"
-                        aria-label="Close notifications"
-                        onClick={() => setNotificationOpen(false)}
-                        className="fixed inset-0 z-30 cursor-default"
-                      />
-
-                      <div className="absolute right-0 z-40 mt-3 w-[min(90vw,380px)] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
-                        <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
-                          <div>
-                            <h3 className="font-bold text-slate-900">Notifications</h3>
-                            <p className="text-xs text-slate-500">{unreadCount} unread</p>
-                          </div>
-
-                          {unreadCount > 0 && (
-                            <button
-                              type="button"
-                              onClick={handleMarkAllRead}
-                              className="text-xs font-semibold text-indigo-600 hover:underline"
-                            >
-                              Mark all read
-                            </button>
-                          )}
-                        </div>
-
-                        <div className="max-h-96 overflow-y-auto divide-y divide-slate-100">
-                          {notificationsLoading ? (
-                            <div className="p-8 text-center text-sm text-slate-400">Loading notifications...</div>
-                          ) : notifications.length === 0 ? (
-                            <div className="p-8 text-center text-sm text-slate-400">No notifications yet.</div>
-                          ) : (
-                            notifications.slice(0, 10).map((n) => (
-                              <button
-                                key={n._id}
-                                type="button"
-                                onClick={() => handleNotificationClick(n)}
-                                className={`flex w-full text-left gap-3 p-3.5 transition hover:bg-slate-50 ${
-                                  !n.isRead ? "bg-indigo-50/40" : ""
-                                }`}
-                              >
-                                <span className="text-lg mt-0.5">
-                                  {n.type === "new_message" ? "💬" : n.type === "purchase_request" ? "🛒" : "🔔"}
-                                </span>
-                                <div className="min-w-0 flex-1">
-                                  <p className="text-sm font-semibold text-slate-900">{n.title}</p>
-                                  <p className="text-xs text-slate-600 truncate">{n.message}</p>
-                                  <span className="text-[11px] text-slate-400 mt-1 block">
-                                    {getRelativeTime(n.createdAt)}
-                                  </span>
-                                </div>
-                              </button>
-                            ))
-                          )}
-                        </div>
-
-                        <div className="border-t border-slate-100 p-2.5 text-center bg-slate-50">
-                          <Link
-                            to="/notifications"
-                            onClick={() => setNotificationOpen(false)}
-                            className="text-xs font-bold text-indigo-600 hover:underline"
-                          >
-                            View all notifications →
-                          </Link>
-                        </div>
-                      </div>
-                    </>
-                  )}
-                </div>
-
-                <button
-                  onClick={handleLogout}
-                  className="rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold hover:bg-slate-100"
-                >
-                  Logout
-                </button>
-              </>
-            ) : (
-              <>
-                <Link
-                  to="/login"
-                  className="rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100"
-                >
-                  Login
-                </Link>
-
-                <Link
-                  to="/register"
-                  className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 shadow-xs"
-                >
-                  Create account
-                </Link>
-              </>
-            )}
-          </div>
-        </nav>
-      </header>
+      <Navbar activePage="/" />
 
       <main>
-        {/* Hero Section */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-indigo-900 via-indigo-800 to-slate-900 text-white">
-          <div className="absolute inset-0 bg-[radial-gradient(#ffffff15_1px,transparent_1px)] [background-size:16px_16px] opacity-30" />
-          <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 md:grid-cols-12 md:py-24">
-            <div className="md:col-span-7">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/20 px-3.5 py-1 text-xs font-bold text-indigo-200 border border-indigo-400/30">
-                <span>🎓</span> Campus Peer-to-Peer Marketplace
-              </span>
+        {/* Tech Institute Hero Section */}
+        <section className="relative overflow-hidden bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 text-white border-b border-cyan-500/20">
+          {/* High-tech Cyber Grid Background Overlay */}
+          <div className="absolute inset-0 bg-[radial-gradient(#06b6d4_1px,transparent_1px)] [background-size:24px_24px] opacity-15" />
+          <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
 
-              <h1 className="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl text-white">
-                Buy, sell & borrow <br />
-                <span className="bg-gradient-to-r from-amber-300 via-rose-300 to-indigo-200 bg-clip-text text-transparent">
-                  across campus.
+          <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 md:grid-cols-12 md:py-24">
+            <div className="md:col-span-7">
+              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-950/60 px-4 py-1.5 text-xs font-bold text-cyan-300 shadow-[0_0_15px_rgba(6,182,212,0.15)] backdrop-blur-md">
+                <span className="flex h-2 w-2 rounded-full bg-cyan-400 animate-ping" />
+                <span>{INSTITUTION.name}</span>
+                <span className="text-cyan-500">·</span>
+                <span>Verified Student Exchange</span>
+              </div>
+
+              <h1 className="mt-5 text-4xl font-black tracking-tight sm:text-5xl md:text-6xl text-white">
+                Buy, sell & exchange <br />
+                <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-400 bg-clip-text text-transparent">
+                  across {INSTITUTION.shortName}.
                 </span>
               </h1>
 
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-indigo-100/90 sm:text-lg">
-                Exchange study notes, lab coats, electronics, cycles, and hostel essentials directly with fellow students. Zero commissions, safe campus pickups.
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+                {INSTITUTION.subTagline}
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <a
                   href="#marketplace"
-                  className="rounded-2xl bg-white px-6 py-3.5 text-sm font-bold text-indigo-950 shadow-lg hover:bg-slate-100 transition"
+                  className="rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-cyan-500/25 hover:from-cyan-400 hover:to-blue-500 transition"
                 >
-                  Browse Campus Listings ↓
+                  Explore Campus Catalogue ↓
                 </a>
 
                 <Link
                   to="/create-listing"
-                  className="rounded-2xl bg-indigo-600/90 px-6 py-3.5 text-sm font-bold text-white border border-indigo-400/40 hover:bg-indigo-500 transition shadow-lg"
+                  className="rounded-2xl border border-cyan-500/30 bg-slate-900/80 px-6 py-3.5 text-sm font-bold text-cyan-300 hover:bg-slate-800 hover:border-cyan-400/50 transition backdrop-blur-md shadow-md"
                 >
-                  + Post an Item Free
+                  + Post Free Listing
                 </Link>
+              </div>
+
+              {/* Verified Trust Pillars */}
+              <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-slate-800/80 pt-6">
+                {INSTITUTION.highlights.map((item, idx) => (
+                  <div key={idx} className="flex flex-col">
+                    <span className="text-lg font-black text-cyan-400">{item.value}</span>
+                    <span className="text-xs font-semibold text-slate-200">{item.label}</span>
+                    <span className="text-[10px] text-slate-400">{item.desc}</span>
+                  </div>
+                ))}
               </div>
             </div>
 
-            {/* Quick Campus Category Highlights */}
+            {/* Quick Campus Category Grid Card */}
             <div className="md:col-span-5">
-              <div className="rounded-3xl border border-white/10 bg-white/10 p-6 backdrop-blur-md shadow-2xl">
-                <h3 className="text-sm font-bold uppercase tracking-wider text-indigo-200">
-                  Popular On Campus
-                </h3>
+              <div className="relative rounded-3xl border border-cyan-500/20 bg-slate-900/80 p-6 backdrop-blur-xl shadow-2xl shadow-cyan-950/50">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-400 flex items-center gap-2">
+                    <span className="h-2 w-2 rounded-full bg-cyan-400" />
+                    Popular In {INSTITUTION.acronym}
+                  </h3>
+                  <span className="text-xs text-slate-400 font-medium">Campus Categories</span>
+                </div>
 
                 <div className="mt-4 grid grid-cols-2 gap-3">
                   {[
                     { label: "Engineering Books", icon: "📚", cat: "books" },
-                    { label: "Calculators & Gadgets", icon: "💻", cat: "electronics" },
+                    { label: "Calculators & Tech", icon: "💻", cat: "electronics" },
                     { label: "Hostel Essentials", icon: "🛏️", cat: "hostel-essentials" },
                     { label: "Campus Cycles", icon: "🚲", cat: "cycles" },
                   ].map((item) => (
@@ -486,10 +336,10 @@ export default function Home() {
                         setSelectedCategory(item.cat);
                         document.getElementById("marketplace")?.scrollIntoView({ behavior: "smooth" });
                       }}
-                      className="flex flex-col text-left rounded-2xl bg-white/10 p-4 border border-white/10 transition hover:bg-white/20"
+                      className="group flex flex-col text-left rounded-2xl border border-slate-800 bg-slate-950/60 p-4 transition hover:border-cyan-500/50 hover:bg-slate-800/60"
                     >
-                      <span className="text-2xl">{item.icon}</span>
-                      <span className="mt-2 text-sm font-bold text-white">{item.label}</span>
+                      <span className="text-2xl transition group-hover:scale-110">{item.icon}</span>
+                      <span className="mt-2 text-sm font-bold text-slate-100 group-hover:text-cyan-300">{item.label}</span>
                     </button>
                   ))}
                 </div>
@@ -544,10 +394,10 @@ export default function Home() {
                     </div>
 
                     <div className="flex flex-1 flex-col p-4">
-                      <p className="text-[11px] font-bold uppercase tracking-wider text-indigo-600">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-cyan-600">
                         {item.category?.replaceAll("-", " ")}
                       </p>
-                      <h3 className="mt-1 line-clamp-1 font-bold text-slate-900 group-hover:text-indigo-600">
+                      <h3 className="mt-1 line-clamp-1 font-bold text-slate-900 group-hover:text-cyan-600">
                         {item.title}
                       </h3>
                       <div className="mt-auto pt-3 flex items-center justify-between">
@@ -592,7 +442,7 @@ export default function Home() {
                   <Link
                     key={p._id}
                     to={`/products/${p._id}`}
-                    className="flex shrink-0 items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-2.5 pr-4 hover:bg-indigo-50/50 hover:border-indigo-200 transition"
+                    className="flex shrink-0 items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-2.5 pr-4 hover:bg-cyan-50/50 hover:border-cyan-200 transition"
                   >
                     <div className="h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-slate-200">
                       {p.images?.[0] ? (
@@ -604,7 +454,7 @@ export default function Home() {
                     <div className="min-w-0">
                       <p className="line-clamp-1 text-xs font-bold text-slate-800">{p.title}</p>
                       <div className="flex items-center gap-2 mt-0.5">
-                        <span className="text-xs font-extrabold text-indigo-600">
+                        <span className="text-xs font-extrabold text-cyan-600">
                           {p.price > 0 ? formatPrice(p.price) : "Free"}
                         </span>
                         <span className="text-[10px] text-slate-400">
@@ -624,7 +474,7 @@ export default function Home() {
           {/* Header & Search Bar */}
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-wider text-indigo-600">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-cyan-600">
                 CAMPUS INVENTORY
               </p>
               <h2 className="mt-1 text-3xl font-extrabold text-slate-900">
@@ -647,7 +497,7 @@ export default function Home() {
                   setSort(e.target.value);
                   setPage(1);
                 }}
-                className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-100"
               >
                 {SORT_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -672,7 +522,7 @@ export default function Home() {
                   setPage(1);
                 }}
                 placeholder="Search by keywords, title, textbooks, room items..."
-                className="w-full rounded-2xl border border-slate-300 bg-white py-3.5 pl-11 pr-10 text-sm outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 transition"
+                className="w-full rounded-2xl border border-slate-300 bg-white py-3.5 pl-11 pr-10 text-sm outline-none focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100 transition"
               />
               {search && (
                 <button
@@ -691,13 +541,13 @@ export default function Home() {
               onClick={() => setShowAdvancedFilters(!showAdvancedFilters)}
               className={`flex items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-sm font-bold border transition ${
                 showAdvancedFilters || activeFiltersCount > 0
-                  ? "bg-indigo-600 text-white border-indigo-600 shadow-xs"
+                  ? "bg-cyan-600 text-white border-cyan-600 shadow-xs"
                   : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50"
               }`}
             >
               <span>⚙️ Filters</span>
               {activeFiltersCount > 0 && (
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white text-xs font-extrabold text-indigo-700">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white text-xs font-extrabold text-cyan-700">
                   {activeFiltersCount}
                 </span>
               )}
@@ -722,7 +572,7 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="text-xs font-bold text-indigo-600 hover:underline"
+                  className="text-xs font-bold text-cyan-600 hover:underline"
                 >
                   Clear all
                 </button>
@@ -740,7 +590,7 @@ export default function Home() {
                       setSelectedListingType(e.target.value);
                       setPage(1);
                     }}
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 outline-none focus:border-indigo-500"
+                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 outline-none focus:border-cyan-500"
                   >
                     <option value="">All Types (Buy, Rent, Donate)</option>
                     {LISTING_TYPES.map((t) => (
@@ -762,7 +612,7 @@ export default function Home() {
                       setSelectedCondition(e.target.value);
                       setPage(1);
                     }}
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 outline-none focus:border-indigo-500"
+                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 outline-none focus:border-cyan-500"
                   >
                     <option value="">All Conditions</option>
                     {CONDITIONS.map((c) => (
@@ -784,7 +634,7 @@ export default function Home() {
                       setSelectedLocation(e.target.value);
                       setPage(1);
                     }}
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 outline-none focus:border-indigo-500"
+                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 outline-none focus:border-cyan-500"
                   >
                     <option value="">All Campus Spots</option>
                     {CAMPUS_LOCATIONS.map((loc) => (
@@ -810,7 +660,7 @@ export default function Home() {
                         setMinPrice(e.target.value);
                         setPage(1);
                       }}
-                      className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-indigo-500"
+                      className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-cyan-500"
                     />
                     <span className="text-slate-400">-</span>
                     <input
@@ -822,7 +672,7 @@ export default function Home() {
                         setMaxPrice(e.target.value);
                         setPage(1);
                       }}
-                      className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-indigo-500"
+                      className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-cyan-500"
                     />
                   </div>
                 </div>
@@ -842,7 +692,7 @@ export default function Home() {
                     }}
                     className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
                       minPrice === preset.min && maxPrice === preset.max
-                        ? "bg-indigo-600 text-white"
+                        ? "bg-cyan-600 text-white"
                         : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                     }`}
                   >
@@ -863,8 +713,8 @@ export default function Home() {
               }}
               className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition ${
                 selectedCategory === ""
-                  ? "bg-indigo-600 text-white shadow-xs"
-                  : "border border-slate-200 bg-white text-slate-700 hover:border-indigo-300"
+                  ? "bg-cyan-600 text-white shadow-xs"
+                  : "border border-slate-200 bg-white text-slate-700 hover:border-cyan-300"
               }`}
             >
               <span>🌐</span>
@@ -889,8 +739,8 @@ export default function Home() {
                   }}
                   className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition ${
                     isSelected
-                      ? "bg-indigo-600 text-white shadow-xs"
-                      : "border border-slate-200 bg-white text-slate-700 hover:border-indigo-300"
+                      ? "bg-cyan-600 text-white shadow-xs"
+                      : "border border-slate-200 bg-white text-slate-700 hover:border-cyan-300"
                   }`}
                 >
                   <span>{cat.icon}</span>
@@ -940,7 +790,7 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => setRetryCount((c) => c + 1)}
-                  className="mt-4 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-700"
+                  className="mt-4 rounded-xl bg-cyan-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-cyan-700"
                 >
                   Try Again
                 </button>
@@ -948,7 +798,7 @@ export default function Home() {
             ) : products.length === 0 ? (
               /* RICH EMPTY STATE */
               <div className="rounded-3xl border-2 border-dashed border-slate-200 bg-white p-12 text-center">
-                <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-indigo-50 text-4xl">
+                <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-cyan-50 text-4xl">
                   🔍
                 </div>
                 <h3 className="mt-4 text-xl font-bold text-slate-900">
@@ -971,7 +821,7 @@ export default function Home() {
 
                   <Link
                     to="/create-listing"
-                    className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-700 shadow-xs"
+                    className="rounded-xl bg-cyan-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-cyan-700 shadow-xs"
                   >
                     + Be the First to List It
                   </Link>
@@ -987,7 +837,7 @@ export default function Home() {
                     <Link
                       key={product._id}
                       to={`/products/${product._id}`}
-                      className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-1 hover:border-indigo-300 hover:shadow-lg focus:outline-none"
+                      className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-1 hover:border-cyan-300 hover:shadow-lg focus:outline-none"
                     >
                       {/* Product Thumbnail */}
                       <div className="relative h-48 w-full overflow-hidden bg-slate-100">
@@ -1026,14 +876,14 @@ export default function Home() {
 
                       {/* Content */}
                       <div className="flex flex-1 flex-col p-4">
-                        <div className="flex items-center gap-1.5 text-xs font-bold text-indigo-600">
+                        <div className="flex items-center gap-1.5 text-xs font-bold text-cyan-600">
                           <span>{meta.icon}</span>
                           <span className="uppercase tracking-wider">
                             {product.category?.replaceAll("-", " ")}
                           </span>
                         </div>
 
-                        <h3 className="mt-1 line-clamp-2 text-base font-bold text-slate-900 group-hover:text-indigo-600 transition">
+                        <h3 className="mt-1 line-clamp-2 text-base font-bold text-slate-900 group-hover:text-cyan-600 transition">
                           {product.title}
                         </h3>
 
@@ -1116,7 +966,7 @@ export default function Home() {
                 <div key={item.step} className="rounded-3xl border border-slate-200 p-6 shadow-xs">
                   <div className="flex items-center justify-between">
                     <span className="text-3xl">{item.icon}</span>
-                    <span className="text-sm font-extrabold text-indigo-600">STEP {item.step}</span>
+                    <span className="text-sm font-extrabold text-cyan-600">STEP {item.step}</span>
                   </div>
                   <h3 className="mt-4 text-lg font-bold text-slate-900">{item.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-500">{item.desc}</p>
@@ -1127,13 +977,26 @@ export default function Home() {
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-slate-200 bg-slate-900 px-5 py-8 text-center text-sm text-slate-400">
-        <div className="flex items-center justify-center gap-2 font-semibold text-slate-300">
-          <img src="/logo.png" alt="MIT Mini Market Logo" className="h-6 w-6 object-contain" />
-          <span>MIT Mini Market · College Campus Marketplace</span>
+      {/* Deep Navy & Electric Cyan Footer */}
+      <footer className="border-t border-slate-800 bg-slate-950 px-5 py-10 text-center text-sm text-slate-400">
+        <div className="mx-auto max-w-7xl flex flex-col items-center justify-center gap-3">
+          <div className="flex items-center gap-2 font-bold text-slate-100 text-base">
+            <span className="flex h-2 w-2 rounded-full bg-cyan-400" />
+            <span>{INSTITUTION.name}</span>
+            <span className="text-cyan-500">·</span>
+            <span>{INSTITUTION.tagline}</span>
+          </div>
+          <p className="max-w-md text-xs text-slate-500">
+            Dedicated student peer-to-peer exchange platform for {INSTITUTION.shortName}. Zero commissions, safe campus handovers.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4 text-xs font-semibold text-slate-400 pt-2 border-t border-slate-900 w-full max-w-md">
+            <span>Verified Students</span>
+            <span>·</span>
+            <span>Zero Brokerage</span>
+            <span>·</span>
+            <span>{INSTITUTION.supportEmail}</span>
+          </div>
         </div>
-        <p className="mt-1 text-xs text-slate-500">Built for students to buy, sell, rent, and share responsibly.</p>
       </footer>
     </div>
   );

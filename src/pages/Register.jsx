@@ -1,3 +1,5 @@
+import { INSTITUTION } from "../config/institution";
+import Logo from "../components/Logo";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
@@ -41,29 +43,29 @@ function Register() {
   };
 
   const inputClass =
-    "mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100";
+    "mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 outline-none transition focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100";
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12">
       <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-7 shadow-lg sm:p-9">
         <Link
           to="/"
-          className="text-sm font-semibold text-indigo-600 hover:text-indigo-800"
+          className="text-sm font-semibold text-cyan-600 hover:text-cyan-700"
         >
           ← Back to marketplace
         </Link>
 
         <div className="mt-7">
-          <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-indigo-100 bg-indigo-50 p-1 shadow-xs">
-            <img src="/logo.png" alt="MIT Mini Market Logo" className="h-10 w-10 object-contain" />
+          <div className="mb-4">
+            <Logo size="lg" link={false} />
           </div>
 
-          <h1 className="mt-5 text-3xl font-extrabold text-slate-900">
-            Create your account
+          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+            Join {INSTITUTION.shortName} Market
           </h1>
 
-          <p className="mt-2 text-sm leading-6 text-slate-500">
-            Join MIT Mini Market to discover and share useful campus items.
+          <p className="mt-1.5 text-sm leading-relaxed text-slate-500">
+            Create your verified student account to buy, sell, and borrow on campus.
           </p>
         </div>
 
@@ -107,7 +109,7 @@ function Register() {
 
             <input
               type="email"
-              placeholder="you@example.com"
+              placeholder="student@apex.edu"
               autoComplete="email"
               className={inputClass}
               {...register("email", {
@@ -179,7 +181,7 @@ function Register() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 shadow-md shadow-cyan-500/20 px-4 py-3 font-semibold text-white shadow-sm transition hover:from-cyan-500 hover:to-blue-500 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? "Creating account..." : "Create account"}
           </button>
@@ -189,7 +191,7 @@ function Register() {
           Already have an account?{" "}
           <Link
             to="/login"
-            className="font-bold text-indigo-600 hover:text-indigo-800"
+            className="font-bold text-cyan-600 hover:text-cyan-700"
           >
             Log in
           </Link>

@@ -1,3 +1,5 @@
+import Navbar from "../components/Navbar";
+import { INSTITUTION } from "../config/institution";
 import { useEffect, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -90,7 +92,7 @@ export default function PublicProfile() {
         <p className="text-slate-500">{error || "This user could not be located."}</p>
         <Link
           to="/"
-          className="rounded-xl bg-indigo-600 px-5 py-2.5 font-semibold text-white hover:bg-indigo-700"
+          className="rounded-xl bg-cyan-600 px-5 py-2.5 font-semibold text-white hover:bg-cyan-700"
         >
           Back to Marketplace
         </Link>
@@ -103,32 +105,7 @@ export default function PublicProfile() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800">
-      {/* Top Navbar */}
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
-          <Link to="/" className="flex items-center gap-2 text-xl font-extrabold text-indigo-700">
-            <img src="/logo.png" alt="MIT Mini Market Logo" className="h-8 w-8 object-contain" />
-            <span>MIT Mini Market</span>
-          </Link>
-
-          <div className="flex items-center gap-3">
-            <Link
-              to="/"
-              className="rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold hover:bg-slate-100"
-            >
-              ← Marketplace
-            </Link>
-            {isOwnProfile && (
-              <Link
-                to="/profile"
-                className="rounded-xl bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
-              >
-                My Account
-              </Link>
-            )}
-          </div>
-        </nav>
-      </header>
+      <Navbar />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         {/* Profile Card */}
@@ -146,7 +123,7 @@ export default function PublicProfile() {
                       className="h-full w-full object-cover"
                     />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center bg-indigo-600 text-3xl font-extrabold text-white sm:text-4xl">
+                    <div className="flex h-full w-full items-center justify-center bg-cyan-600 text-3xl font-extrabold text-white sm:text-4xl">
                       {getInitials(profile.name)}
                     </div>
                   )}
@@ -173,7 +150,7 @@ export default function PublicProfile() {
               {isOwnProfile && (
                 <Link
                   to="/profile?tab=edit"
-                  className="rounded-xl border border-indigo-600 px-4 py-2 text-sm font-semibold text-indigo-600 hover:bg-indigo-50"
+                  className="rounded-xl border border-indigo-600 px-4 py-2 text-sm font-semibold text-cyan-600 hover:bg-cyan-50"
                 >
                   Edit My Profile
                 </Link>
@@ -197,7 +174,7 @@ export default function PublicProfile() {
               </span>
 
               {profile.preferredContactMethod === "chat" && (
-                <span className="rounded-xl bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+                <span className="rounded-xl bg-cyan-50 px-3 py-1 text-xs font-semibold text-cyan-700">
                   ⚡ Preferred: In-App Chat
                 </span>
               )}
@@ -237,7 +214,7 @@ export default function PublicProfile() {
             {/* Stats */}
             <div className="mt-6 grid grid-cols-2 gap-4 border-t border-slate-100 pt-5">
               <div className="rounded-2xl bg-slate-50 p-4 text-center">
-                <span className="text-2xl font-black text-indigo-600">
+                <span className="text-2xl font-black text-cyan-600">
                   {stats.activeCount}
                 </span>
                 <p className="mt-1 text-xs font-medium uppercase text-slate-500">
@@ -293,7 +270,7 @@ export default function PublicProfile() {
                     </div>
 
                     <div className="p-4">
-                      <span className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-cyan-600">
                         {product.category}
                       </span>
                       <h3 className="mt-1 line-clamp-1 font-bold text-slate-900">
@@ -312,7 +289,7 @@ export default function PublicProfile() {
                   <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50 px-4 py-3">
                     <Link
                       to={`/products/${product._id}`}
-                      className="text-xs font-semibold text-slate-700 hover:text-indigo-600"
+                      className="text-xs font-semibold text-slate-700 hover:text-cyan-600"
                     >
                       View Details
                     </Link>
@@ -322,7 +299,7 @@ export default function PublicProfile() {
                         type="button"
                         onClick={() => handleStartChatWithProduct(product._id)}
                         disabled={contacting}
-                        className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
+                        className="rounded-lg bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-700"
                       >
                         Chat with Seller
                       </button>

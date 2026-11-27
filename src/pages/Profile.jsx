@@ -1,3 +1,5 @@
+import Navbar from "../components/Navbar";
+import { INSTITUTION } from "../config/institution";
 /* eslint-disable react-hooks/set-state-in-effect */
 import { useEffect, useState, useRef, useCallback } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
@@ -398,70 +400,15 @@ export default function Profile() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800">
-      {/* Top Navbar */}
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
-          <Link to="/" className="flex items-center gap-2 text-xl font-extrabold text-indigo-700">
-            <img src="/logo.png" alt="MIT Mini Market Logo" className="h-8 w-8 object-contain" />
-            <span>MIT Mini Market</span>
-          </Link>
-
-          <div className="flex items-center gap-3">
-            {user?.role === "admin" && (
-              <Link
-                to="/admin"
-                className="rounded-xl bg-purple-600 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-purple-700"
-              >
-                ⚡ Admin Panel
-              </Link>
-            )}
-            <Link
-              to="/"
-              className="rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold hover:bg-slate-100"
-            >
-              Marketplace
-            </Link>
-            <Link
-              to="/notifications"
-              className="relative rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold hover:bg-slate-100"
-              title="Notifications"
-            >
-              <span>🔔</span>
-              {unreadCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white shadow-xs">
-                  {unreadCount > 99 ? "99+" : unreadCount}
-                </span>
-              )}
-            </Link>
-            <Link
-              to="/requests"
-              className="rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold hover:bg-slate-100"
-            >
-              Requests
-            </Link>
-            <Link
-              to="/chats"
-              className="rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold hover:bg-slate-100"
-            >
-              Messages
-            </Link>
-            <Link
-              to="/create-listing"
-              className="rounded-xl bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
-            >
-              + Create Listing
-            </Link>
-          </div>
-        </nav>
-      </header>
+      <Navbar activePage="/profile" />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         {/* Profile Banner & Header Card */}
         <section className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
           {/* Decorative College Header Banner */}
-          <div className="h-32 bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 sm:h-44">
-            <div className="flex h-full items-center justify-end p-4 text-white/20">
-              <span className="text-7xl font-black select-none">MIT</span>
+          <div className="h-32 bg-gradient-to-r from-slate-950 via-slate-900 to-cyan-950 sm:h-44 border-b border-cyan-500/20">
+            <div className="flex h-full items-center justify-end p-6 text-cyan-400/10">
+              <span className="text-7xl font-black tracking-widest select-none">{INSTITUTION.acronym}</span>
             </div>
           </div>
 
@@ -479,7 +426,7 @@ export default function Profile() {
                         className="h-full w-full object-cover"
                       />
                     ) : (
-                      <div className="flex h-full w-full items-center justify-center bg-indigo-600 text-3xl font-extrabold text-white sm:text-4xl">
+                      <div className="flex h-full w-full items-center justify-center bg-cyan-600 text-3xl font-extrabold text-white sm:text-4xl">
                         {getInitials(user?.name)}
                       </div>
                     )}
@@ -498,7 +445,7 @@ export default function Profile() {
                     disabled={avatarUploading}
                     aria-label="Upload profile photo"
                     title="Change profile picture"
-                    className="absolute -bottom-2 -right-2 flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-lg transition hover:bg-indigo-700 active:scale-95"
+                    className="absolute -bottom-2 -right-2 flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-600 text-white shadow-lg transition hover:bg-cyan-700 active:scale-95"
                   >
                     📷
                   </button>
@@ -518,7 +465,7 @@ export default function Profile() {
                     <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">
                       {user?.name || "Student"}
                     </h1>
-                    <span className="rounded-full bg-indigo-100 px-3 py-0.5 text-xs font-semibold text-indigo-700">
+                    <span className="rounded-full bg-indigo-100 px-3 py-0.5 text-xs font-semibold text-cyan-700">
                       {user?.role === "admin" ? "Campus Admin" : "Verified Student"}
                     </span>
                   </div>
@@ -562,7 +509,7 @@ export default function Profile() {
                 <button
                   type="button"
                   onClick={() => setTab(currentTab === "edit" ? "overview" : "edit")}
-                  className="rounded-xl border border-indigo-600 bg-white px-4 py-2 text-sm font-semibold text-indigo-600 transition hover:bg-indigo-50"
+                  className="rounded-xl border border-cyan-600 bg-white px-4 py-2 text-sm font-semibold text-cyan-600 transition hover:bg-cyan-50"
                 >
                   {currentTab === "edit" ? "View Overview" : "✏️ Edit Profile"}
                 </button>
@@ -578,7 +525,7 @@ export default function Profile() {
             {/* Marketplace Stats Row */}
             <div className="mt-8 grid grid-cols-2 gap-4 border-t border-slate-100 pt-6 sm:grid-cols-4">
               <div className="rounded-2xl bg-slate-50 p-4 text-center">
-                <span className="text-2xl font-black text-indigo-600">
+                <span className="text-2xl font-black text-cyan-600">
                   {stats.activeListings}
                 </span>
                 <p className="mt-1 text-xs font-medium uppercase tracking-wide text-slate-500">
@@ -630,7 +577,7 @@ export default function Profile() {
               onClick={() => setTab(tab.id)}
               className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition ${
                 currentTab === tab.id
-                  ? "bg-indigo-600 text-white shadow-sm"
+                  ? "bg-cyan-600 text-white shadow-sm"
                   : "bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900"
               }`}
             >
@@ -705,7 +652,7 @@ export default function Profile() {
                 <button
                   type="button"
                   onClick={() => setTab("edit")}
-                  className="text-sm font-semibold text-indigo-600 hover:text-indigo-800"
+                  className="text-sm font-semibold text-cyan-600 hover:text-indigo-800"
                 >
                   Edit personal details →
                 </button>
@@ -726,7 +673,7 @@ export default function Profile() {
                   <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                     Preferred Contact Mode
                   </span>
-                  <div className="mt-1 inline-flex items-center gap-2 rounded-xl bg-indigo-50 px-3 py-1 text-sm font-semibold text-indigo-700">
+                  <div className="mt-1 inline-flex items-center gap-2 rounded-xl bg-cyan-50 px-3 py-1 text-sm font-semibold text-cyan-700">
                     {user?.preferredContactMethod === "whatsapp"
                       ? "💬 WhatsApp"
                       : user?.preferredContactMethod === "phone"
@@ -767,7 +714,7 @@ export default function Profile() {
                 <button
                   type="button"
                   onClick={() => setTab("edit")}
-                  className="text-sm font-semibold text-indigo-600 hover:text-indigo-800"
+                  className="text-sm font-semibold text-cyan-600 hover:text-indigo-800"
                 >
                   Update contact info →
                 </button>
@@ -798,7 +745,7 @@ export default function Profile() {
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                    className="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100"
                     placeholder="Aditya Sharma"
                   />
                 </div>
@@ -812,7 +759,7 @@ export default function Profile() {
                     maxLength={300}
                     value={formData.bio}
                     onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                    className="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100"
                     placeholder="E.g. 3rd year CSE student living in Hostel 4. Selling previous semester engineering books and tech accessories."
                   />
                   <span className="text-xs text-slate-400">
@@ -827,7 +774,7 @@ export default function Profile() {
                   <select
                     value={formData.department}
                     onChange={(e) => setFormData({ ...formData, department: e.target.value })}
-                    className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                    className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 outline-none focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100"
                   >
                     <option value="">Select Department</option>
                     {DEPARTMENTS.map((dept) => (
@@ -845,7 +792,7 @@ export default function Profile() {
                   <select
                     value={formData.year}
                     onChange={(e) => setFormData({ ...formData, year: e.target.value })}
-                    className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                    className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 outline-none focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100"
                   >
                     <option value="">Select Year</option>
                     {YEARS.map((yr) => (
@@ -864,7 +811,7 @@ export default function Profile() {
                     type="text"
                     value={formData.hostel}
                     onChange={(e) => setFormData({ ...formData, hostel: e.target.value })}
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                    className="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100"
                     placeholder="E.g. Hostel 4, Block B, Day Scholar"
                   />
                 </div>
@@ -877,7 +824,7 @@ export default function Profile() {
                     type="text"
                     value={formData.roomNo}
                     onChange={(e) => setFormData({ ...formData, roomNo: e.target.value })}
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                    className="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100"
                     placeholder="E.g. B-312"
                   />
                 </div>
@@ -908,7 +855,7 @@ export default function Profile() {
                         key={method.id}
                         className={`flex cursor-pointer flex-col rounded-2xl border p-4 transition ${
                           formData.preferredContactMethod === method.id
-                            ? "border-indigo-600 bg-indigo-50/50 ring-2 ring-indigo-500/20"
+                            ? "border-cyan-600 bg-cyan-50/50 ring-2 ring-indigo-500/20"
                             : "border-slate-200 hover:bg-slate-50"
                         }`}
                       >
@@ -921,7 +868,7 @@ export default function Profile() {
                             onChange={(e) =>
                               setFormData({ ...formData, preferredContactMethod: e.target.value })
                             }
-                            className="text-indigo-600 focus:ring-indigo-500"
+                            className="text-cyan-600 focus:ring-indigo-500"
                           />
                           <span className="text-sm font-bold text-slate-800">
                             {method.title}
@@ -941,7 +888,7 @@ export default function Profile() {
                     type="tel"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                    className="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100"
                     placeholder="+91 98765 43210"
                   />
                 </div>
@@ -954,7 +901,7 @@ export default function Profile() {
                     type="tel"
                     value={formData.whatsapp}
                     onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                    className="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100"
                     placeholder="+91 98765 43210"
                   />
                 </div>
@@ -987,7 +934,7 @@ export default function Profile() {
                 <button
                   type="submit"
                   disabled={savingProfile}
-                  className="rounded-xl bg-indigo-600 px-6 py-2.5 font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-50"
+                  className="rounded-xl bg-cyan-600 px-6 py-2.5 font-semibold text-white shadow-sm hover:bg-cyan-700 disabled:opacity-50"
                 >
                   {savingProfile ? "Saving Changes..." : "Save Profile"}
                 </button>
@@ -1011,7 +958,7 @@ export default function Profile() {
 
               <Link
                 to="/create-listing"
-                className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+                className="rounded-xl bg-cyan-600 px-4 py-2 text-sm font-semibold text-white hover:bg-cyan-700"
               >
                 + Post New Item
               </Link>
@@ -1032,7 +979,7 @@ export default function Profile() {
                 </p>
                 <Link
                   to="/create-listing"
-                  className="mt-5 inline-block rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+                  className="mt-5 inline-block rounded-xl bg-cyan-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-cyan-700"
                 >
                   Create Your First Listing
                 </Link>
@@ -1066,7 +1013,7 @@ export default function Profile() {
                               ? "bg-slate-700 text-white"
                               : product.status === "reserved"
                               ? "bg-amber-500 text-white"
-                              : "bg-indigo-600 text-white"
+                              : "bg-cyan-600 text-white"
                           }`}
                         >
                           {product.status}
@@ -1075,7 +1022,7 @@ export default function Profile() {
 
                       {/* Content */}
                       <div className="p-4">
-                        <span className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+                        <span className="text-xs font-semibold uppercase tracking-wider text-cyan-600">
                           {product.category}
                         </span>
                         <h3 className="mt-1 line-clamp-1 font-bold text-slate-900">
@@ -1103,7 +1050,7 @@ export default function Profile() {
                           )
                         }
                         disabled={updatingStatusId === product._id}
-                        className="text-xs font-semibold text-slate-700 hover:text-indigo-600"
+                        className="text-xs font-semibold text-slate-700 hover:text-cyan-600"
                       >
                         Change Status
                       </button>
@@ -1111,7 +1058,7 @@ export default function Profile() {
                       <div className="flex items-center gap-3">
                         <Link
                           to={`/products/${product._id}/edit`}
-                          className="text-xs font-semibold text-indigo-600 hover:underline"
+                          className="text-xs font-semibold text-cyan-600 hover:underline"
                         >
                           Edit
                         </Link>
@@ -1159,7 +1106,7 @@ export default function Profile() {
                 </p>
                 <Link
                   to="/"
-                  className="mt-5 inline-block rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+                  className="mt-5 inline-block rounded-xl bg-cyan-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-cyan-700"
                 >
                   Browse Campus Marketplace
                 </Link>
@@ -1187,7 +1134,7 @@ export default function Profile() {
                       </div>
 
                       <div className="p-4">
-                        <span className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+                        <span className="text-xs font-semibold uppercase tracking-wider text-cyan-600">
                           {product.category}
                         </span>
                         <h3 className="mt-1 line-clamp-1 font-bold text-slate-900">
@@ -1202,7 +1149,7 @@ export default function Profile() {
                     <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50 px-4 py-3">
                       <Link
                         to={`/products/${product._id}`}
-                        className="text-xs font-semibold text-indigo-600 hover:underline"
+                        className="text-xs font-semibold text-cyan-600 hover:underline"
                       >
                         View Details →
                       </Link>
@@ -1247,7 +1194,7 @@ export default function Profile() {
                     onChange={(e) =>
                       setPasswordData({ ...passwordData, currentPassword: e.target.value })
                     }
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                    className="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100"
                     placeholder="••••••••"
                   />
                 </div>
@@ -1264,7 +1211,7 @@ export default function Profile() {
                     onChange={(e) =>
                       setPasswordData({ ...passwordData, newPassword: e.target.value })
                     }
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                    className="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100"
                     placeholder="••••••••"
                   />
                 </div>
@@ -1281,7 +1228,7 @@ export default function Profile() {
                     onChange={(e) =>
                       setPasswordData({ ...passwordData, confirmPassword: e.target.value })
                     }
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                    className="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100"
                     placeholder="••••••••"
                   />
                 </div>
@@ -1292,7 +1239,7 @@ export default function Profile() {
                     id="showPass"
                     checked={showPasswords}
                     onChange={(e) => setShowPasswords(e.target.checked)}
-                    className="rounded text-indigo-600 focus:ring-indigo-500"
+                    className="rounded text-cyan-600 focus:ring-indigo-500"
                   />
                   <label htmlFor="showPass" className="text-xs text-slate-600 select-none">
                     Show passwords
@@ -1303,7 +1250,7 @@ export default function Profile() {
                   <button
                     type="submit"
                     disabled={savingPassword}
-                    className="rounded-xl bg-indigo-600 px-6 py-2.5 font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-50"
+                    className="rounded-xl bg-cyan-600 px-6 py-2.5 font-semibold text-white shadow-sm hover:bg-cyan-700 disabled:opacity-50"
                   >
                     {savingPassword ? "Updating Password..." : "Update Password"}
                   </button>

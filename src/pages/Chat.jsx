@@ -1,3 +1,6 @@
+import Logo from "../components/Logo";
+import Navbar from "../components/Navbar";
+import { INSTITUTION } from "../config/institution";
 
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
@@ -289,7 +292,7 @@ function Chat() {
         <p className="text-slate-600">Conversation unavailable.</p>
         <Link
           to="/chats"
-          className="mt-4 inline-block text-indigo-600 hover:underline"
+          className="mt-4 inline-block text-cyan-600 hover:underline"
         >
           Back to chats
         </Link>
@@ -314,9 +317,7 @@ function Chat() {
       <header className="border-b bg-white px-5 py-4">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <Link to="/" title="MIT Mini Market" className="hover:opacity-80">
-              <img src="/logo.png" alt="MIT Mini Market Logo" className="h-9 w-9 object-contain" />
-            </Link>
+            <Logo size="sm" showText={false} />
             <div>
               <h1 className="text-lg font-bold text-slate-900">
                 {otherPersonName || "Campus member"}
@@ -379,7 +380,7 @@ function Chat() {
                   <div
                     className={`max-w-[85%] rounded-2xl px-4 py-3 sm:max-w-[75%] ${
                       isMine
-                        ? "bg-indigo-600 text-white"
+                        ? "bg-gradient-to-r from-cyan-600 to-blue-600 text-white"
                         : "bg-slate-100 text-slate-800"
                     }`}
                   >
@@ -435,13 +436,13 @@ function Chat() {
             placeholder="Write a message..."
             maxLength={2000}
             rows={2}
-            className="min-w-0 flex-1 resize-none rounded-xl border border-slate-200 px-3 py-3 outline-none focus:border-indigo-500"
+            className="min-w-0 flex-1 resize-none rounded-xl border border-slate-200 px-3 py-3 outline-none focus:border-cyan-500"
           />
 
           <button
             type="submit"
             disabled={!text.trim() || sending}
-            className="rounded-xl bg-indigo-600 px-5 py-3 font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 px-5 py-3 font-semibold text-white hover:from-cyan-500 hover:to-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {sending ? "Sending..." : "Send"}
           </button>

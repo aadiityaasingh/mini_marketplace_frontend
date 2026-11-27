@@ -1,3 +1,5 @@
+import Navbar from "../components/Navbar";
+import { INSTITUTION } from "../config/institution";
 
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -197,7 +199,7 @@ function MyListings() {
 
         <Link
           to="/login"
-          className="mt-6 inline-block rounded-xl bg-indigo-600 px-6 py-3 font-semibold text-white hover:bg-indigo-700"
+          className="mt-6 inline-block rounded-xl bg-cyan-600 px-6 py-3 font-semibold text-white hover:bg-cyan-700"
         >
           Log In
         </Link>
@@ -214,16 +216,10 @@ function MyListings() {
   }
 
   return (
-    <main className="mx-auto min-h-screen max-w-7xl px-6 py-8">
-      <div className="mb-6 flex items-center justify-between border-b border-slate-200 pb-4">
-        <Link to="/" className="flex items-center gap-2 text-xl font-extrabold text-indigo-700">
-          <img src="/logo.png" alt="MIT Mini Market Logo" className="h-8 w-8 object-contain" />
-          <span>MIT Mini Market</span>
-        </Link>
-        <Link to="/" className="text-sm font-semibold text-slate-600 hover:text-indigo-600">
-          ← Back to Marketplace
-        </Link>
-      </div>
+    <div className="min-h-screen bg-slate-50">
+      <Navbar activePage="/my-listings" />
+      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      
 
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
@@ -238,7 +234,7 @@ function MyListings() {
 
         <Link
           to="/create-listing"
-          className="rounded-xl bg-indigo-600 px-5 py-3 font-semibold text-white hover:bg-indigo-700"
+          className="rounded-xl bg-cyan-600 px-5 py-3 font-semibold text-white hover:bg-cyan-700"
         >
           + Create Listing
         </Link>
@@ -256,7 +252,7 @@ function MyListings() {
 
           <Link
             to="/create-listing"
-            className="mt-5 inline-block rounded-xl bg-indigo-600 px-5 py-3 font-semibold text-white hover:bg-indigo-700"
+            className="mt-5 inline-block rounded-xl bg-cyan-600 px-5 py-3 font-semibold text-white hover:bg-cyan-700"
           >
             Create Your First Listing
           </Link>
@@ -281,7 +277,7 @@ function MyListings() {
               )}
 
               <div className="p-5">
-                <p className="text-sm capitalize text-indigo-600">
+                <p className="text-sm capitalize text-cyan-600">
                   {product.category} · {product.listingType}
                 </p>
 
@@ -321,7 +317,7 @@ function MyListings() {
 
                   <Link
                     to={`/products/${product._id}`}
-                    className="font-semibold text-indigo-600 hover:text-indigo-800"
+                    className="font-semibold text-cyan-600 hover:text-indigo-800"
                   >
                     View details →
                   </Link>
@@ -347,7 +343,7 @@ function MyListings() {
                   !product.status ? (
                     <Link
                       to={`/products/${product._id}/edit`}
-                      className="rounded-xl border border-indigo-600 px-3 py-2.5 text-center text-sm font-semibold text-indigo-600 hover:bg-indigo-50"
+                      className="rounded-xl border border-indigo-600 px-3 py-2.5 text-center text-sm font-semibold text-cyan-600 hover:bg-cyan-50"
                     >
                       Edit Listing
                     </Link>
@@ -379,7 +375,7 @@ function MyListings() {
         </div>
       )}
     </main>
+    </div>
   );
 }
-
 export default MyListings;

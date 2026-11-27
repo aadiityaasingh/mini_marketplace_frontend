@@ -1,3 +1,5 @@
+import Navbar from "../components/Navbar";
+import { INSTITUTION } from "../config/institution";
 
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -76,7 +78,7 @@ export default function Chats() {
         </p>
         <Link
           to="/login"
-          className="mt-6 inline-block rounded-xl bg-indigo-600 px-6 py-3 font-semibold text-white hover:bg-indigo-700"
+          className="mt-6 inline-block rounded-xl bg-cyan-600 px-6 py-3 font-semibold text-white hover:bg-cyan-700"
         >
           Log In
         </Link>
@@ -85,16 +87,10 @@ export default function Chats() {
   }
 
   return (
-    <main className="mx-auto min-h-screen max-w-5xl px-4 py-8 sm:px-6">
-      <div className="mb-6 flex items-center justify-between border-b border-slate-200 pb-4">
-        <Link to="/" className="flex items-center gap-2 text-xl font-extrabold text-indigo-700">
-          <img src="/logo.png" alt="MIT Mini Market Logo" className="h-8 w-8 object-contain" />
-          <span>MIT Mini Market</span>
-        </Link>
-        <Link to="/" className="text-sm font-semibold text-slate-600 hover:text-indigo-600">
-          ← Back to Marketplace
-        </Link>
-      </div>
+    <div className="min-h-screen bg-slate-50">
+      <Navbar activePage="/chats" />
+      <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+      
 
       <div className="mb-8 flex items-center justify-between gap-4">
         <div>
@@ -131,7 +127,7 @@ export default function Chats() {
         </div>
       ) : conversations.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-gray-300 px-6 py-16 text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-indigo-50 text-indigo-600">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-cyan-50 text-cyan-600">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="30"
@@ -157,7 +153,7 @@ export default function Chats() {
           </p>
           <Link
             to="/"
-            className="mt-6 inline-block rounded-xl bg-indigo-600 px-6 py-3 font-semibold text-white hover:bg-indigo-700"
+            className="mt-6 inline-block rounded-xl bg-cyan-600 px-6 py-3 font-semibold text-white hover:bg-cyan-700"
           >
             Explore Listings
           </Link>
@@ -181,7 +177,7 @@ export default function Chats() {
                     className="h-16 w-16 shrink-0 rounded-xl object-cover"
                   />
                 ) : (
-                  <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-2xl">
+                  <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-cyan-50 text-2xl">
                     💬
                   </div>
                 )}
@@ -200,7 +196,7 @@ export default function Chats() {
                     </span>
                   </div>
 
-                  <p className="mt-1 truncate text-sm text-indigo-700">
+                  <p className="mt-1 truncate text-sm text-cyan-700">
                     {product?.title || "Listing"}
                   </p>
 
@@ -218,5 +214,6 @@ export default function Chats() {
         </div>
       )}
     </main>
+    </div>
   );
 }

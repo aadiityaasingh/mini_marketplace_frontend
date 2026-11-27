@@ -1,3 +1,5 @@
+import Navbar from "../components/Navbar";
+import { INSTITUTION } from "../config/institution";
 import { useEffect, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -343,7 +345,7 @@ export default function ProductDetails() {
         </p>
         <Link
           to="/"
-          className="rounded-xl bg-indigo-600 px-5 py-3 font-semibold text-white hover:bg-indigo-700"
+          className="rounded-xl bg-cyan-600 px-5 py-3 font-semibold text-white hover:bg-cyan-700"
         >
           Back to marketplace
         </Link>
@@ -355,72 +357,12 @@ export default function ProductDetails() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800">
-      {/* Navigation */}
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
-          <Link to="/" className="flex items-center gap-2 text-xl font-extrabold text-indigo-700">
-            <img src="/logo.png" alt="MIT Mini Market Logo" className="h-8 w-8 object-contain" />
-            <span>MIT Mini Market</span>
-          </Link>
-
-          <div className="flex items-center gap-3">
-            {isLoggedIn && (
-              <>
-                {isAdmin && (
-                  <Link
-                    to="/admin"
-                    className="rounded-xl bg-purple-50 border border-purple-200 px-3 py-2 text-xs font-bold text-purple-700 hover:bg-purple-100"
-                  >
-                    ⚡ Admin Panel
-                  </Link>
-                )}
-                <Link
-                  to="/notifications"
-                  className="relative rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold hover:bg-slate-100"
-                  title="Notifications"
-                >
-                  <span>🔔</span>
-                  {unreadCount > 0 && (
-                    <span className="absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white shadow-xs">
-                      {unreadCount > 99 ? "99+" : unreadCount}
-                    </span>
-                  )}
-                </Link>
-                <Link
-                  to="/requests"
-                  className="rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold hover:bg-slate-100"
-                >
-                  Requests
-                </Link>
-                <Link
-                  to="/wishlist"
-                  className="rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold hover:bg-slate-100"
-                >
-                  ❤️ Wishlist
-                </Link>
-                <Link
-                  to="/profile"
-                  className="rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold hover:bg-slate-100"
-                >
-                  👤 Profile
-                </Link>
-              </>
-            )}
-
-            <Link
-              to="/"
-              className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold hover:bg-slate-100"
-            >
-              ← Marketplace
-            </Link>
-          </div>
-        </nav>
-      </header>
+      <Navbar />
 
       <main className="mx-auto max-w-7xl px-5 py-8 sm:py-12">
         {/* Breadcrumb */}
         <div className="mb-6 text-sm text-slate-500">
-          <Link to="/" className="hover:text-indigo-600">
+          <Link to="/" className="hover:text-cyan-600">
             Marketplace
           </Link>{" "}
           / <span className="capitalize">{product.category}</span> /{" "}
@@ -514,7 +456,7 @@ export default function ProductDetails() {
                     ? "bg-slate-800 text-white"
                     : product.status === "reserved"
                     ? "bg-amber-500 text-white"
-                    : "bg-indigo-600 text-white"
+                    : "bg-cyan-600 text-white"
                 }`}
               >
                 {product.status}
@@ -558,7 +500,7 @@ export default function ProductDetails() {
           <section className="flex flex-col gap-6 lg:col-span-5">
             <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-block rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-indigo-700">
+                <span className="inline-block rounded-full bg-cyan-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-cyan-700">
                   {product.category}
                 </span>
 
@@ -598,7 +540,7 @@ export default function ProductDetails() {
                 <div>
                   <p className="text-xs uppercase font-semibold text-slate-400">Campus Location</p>
                   <p className="mt-1 font-semibold text-slate-800">
-                    {product.location || "MIT Campus"}
+                    {product.location || "Apex Tech Campus"}
                   </p>
                 </div>
 
@@ -606,7 +548,7 @@ export default function ProductDetails() {
                   <p className="text-xs uppercase font-semibold text-slate-400">Listed By</p>
                   <Link
                     to={`/users/${product.seller?._id || product.seller}`}
-                    className="mt-1 inline-flex items-center gap-1.5 font-bold text-indigo-600 hover:text-indigo-800 hover:underline"
+                    className="mt-1 inline-flex items-center gap-1.5 font-bold text-cyan-600 hover:text-indigo-800 hover:underline"
                   >
                     <span>{product.seller?.name || "Campus student"}</span>
                     <span className="text-xs">→</span>
@@ -632,7 +574,7 @@ export default function ProductDetails() {
                     {buyerRequest ? (
                       <Link
                         to="/requests?tab=sent"
-                        className="block w-full rounded-2xl bg-indigo-600 px-5 py-3.5 text-center font-bold text-white shadow-sm transition hover:bg-indigo-700"
+                        className="block w-full rounded-2xl bg-cyan-600 px-5 py-3.5 text-center font-bold text-white shadow-sm transition hover:bg-cyan-700"
                       >
                         {buyerRequest.status === "accepted"
                           ? "🎉 View Accepted Request"
@@ -649,7 +591,7 @@ export default function ProductDetails() {
                           }
                           setRequestModalOpen(true);
                         }}
-                        className="w-full rounded-2xl bg-indigo-600 px-5 py-3.5 text-base font-bold text-white shadow-sm transition hover:bg-indigo-700 active:scale-98"
+                        className="w-full rounded-2xl bg-cyan-600 px-5 py-3.5 text-base font-bold text-white shadow-sm transition hover:bg-cyan-700 active:scale-98"
                       >
                         🛒 Send Purchase Request
                       </button>
@@ -669,20 +611,20 @@ export default function ProductDetails() {
 
                 {/* Seller Controls */}
                 {isSeller && (
-                  <div className="rounded-2xl bg-indigo-50/70 p-4 text-center">
+                  <div className="rounded-2xl bg-cyan-50/70 p-4 text-center">
                     <p className="text-sm font-bold text-indigo-900">
                       You are the seller of this listing
                     </p>
                     <div className="mt-3 flex gap-2">
                       <Link
                         to="/requests?tab=received"
-                        className="flex-1 rounded-xl bg-indigo-600 px-3 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+                        className="flex-1 rounded-xl bg-cyan-600 px-3 py-2 text-xs font-semibold text-white hover:bg-cyan-700"
                       >
                         View Incoming Requests
                       </Link>
                       <Link
                         to={`/products/${product._id}/edit`}
-                        className="rounded-xl border border-indigo-200 bg-white px-3 py-2 text-xs font-semibold text-indigo-700 hover:bg-slate-50"
+                        className="rounded-xl border border-cyan-200 bg-white px-3 py-2 text-xs font-semibold text-cyan-700 hover:bg-slate-50"
                       >
                         Edit
                       </Link>
@@ -696,7 +638,7 @@ export default function ProductDetails() {
                     type="button"
                     onClick={handleContactSeller}
                     disabled={contactingSeller}
-                    className="w-full rounded-2xl border border-indigo-600 bg-white px-5 py-3 font-semibold text-indigo-600 transition hover:bg-indigo-50 disabled:opacity-50"
+                    className="w-full rounded-2xl border border-indigo-600 bg-white px-5 py-3 font-semibold text-cyan-600 transition hover:bg-cyan-50 disabled:opacity-50"
                   >
                     {contactingSeller ? "Opening Chat..." : "💬 Message Seller"}
                   </button>
@@ -776,7 +718,7 @@ export default function ProductDetails() {
               </div>
               <Link
                 to="/"
-                className="text-sm font-bold text-indigo-600 hover:text-indigo-800 hover:underline"
+                className="text-sm font-bold text-cyan-600 hover:text-indigo-800 hover:underline"
               >
                 Browse all listings →
               </Link>
@@ -806,10 +748,10 @@ export default function ProductDetails() {
                   </div>
 
                   <div className="flex flex-1 flex-col p-4">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-indigo-600">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-cyan-600">
                       {item.category?.replaceAll("-", " ")}
                     </p>
-                    <h3 className="mt-1 line-clamp-1 font-bold text-slate-900 group-hover:text-indigo-600">
+                    <h3 className="mt-1 line-clamp-1 font-bold text-slate-900 group-hover:text-cyan-600">
                       {item.title}
                     </h3>
                     <div className="mt-auto pt-3 flex items-center justify-between border-t border-slate-100">
@@ -868,7 +810,7 @@ export default function ProductDetails() {
                   onChange={(e) =>
                     setRequestForm({ ...requestForm, offerPrice: e.target.value })
                   }
-                  className="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3 font-semibold text-slate-900 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                  className="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3 font-semibold text-slate-900 outline-none focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100"
                 />
                 <span className="text-xs text-slate-400">
                   Listed price: {formatPrice(product.price)}
@@ -887,7 +829,7 @@ export default function ProductDetails() {
                       proposedLocation: e.target.value,
                     })
                   }
-                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 outline-none focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100"
                 >
                   {CAMPUS_LOCATIONS.map((loc) => (
                     <option key={loc} value={loc}>
@@ -909,7 +851,7 @@ export default function ProductDetails() {
                     setRequestForm({ ...requestForm, message: e.target.value })
                   }
                   placeholder="E.g. I am free to meet after classes at 4 PM near the Library. Let me know if that works!"
-                  className="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                  className="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100"
                 />
               </div>
 
@@ -924,7 +866,7 @@ export default function ProductDetails() {
                 <button
                   type="submit"
                   disabled={submittingRequest}
-                  className="rounded-xl bg-indigo-600 px-6 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-50"
+                  className="rounded-xl bg-cyan-600 px-6 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-cyan-700 disabled:opacity-50"
                 >
                   {submittingRequest ? "Sending..." : "Submit Request"}
                 </button>
@@ -965,7 +907,7 @@ export default function ProductDetails() {
                 <select
                   value={reportReason}
                   onChange={(e) => setReportReason(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold outline-none focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100"
                 >
                   <option value="inappropriate">Inappropriate / Offensive Content</option>
                   <option value="prohibited_item">Prohibited Item on Campus</option>
@@ -985,7 +927,7 @@ export default function ProductDetails() {
                   value={reportDescription}
                   onChange={(e) => setReportDescription(e.target.value)}
                   placeholder="Describe why you believe this listing violates campus guidelines..."
-                  className="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                  className="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100"
                 />
               </div>
 

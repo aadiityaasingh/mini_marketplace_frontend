@@ -1,3 +1,6 @@
+import Logo from "../components/Logo";
+import Navbar from "../components/Navbar";
+import { INSTITUTION } from "../config/institution";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
@@ -12,7 +15,7 @@ import {
 } from "../constants/marketplace";
 
 const inputClass =
-  "mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100";
+  "mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 outline-none focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100";
 
 function CreateListing() {
   const [images, setImages] = useState([]);
@@ -137,7 +140,7 @@ function CreateListing() {
           </p>
           <Link
             to="/login"
-            className="mt-5 inline-block rounded-xl bg-indigo-600 px-5 py-3 font-semibold text-white"
+            className="mt-5 inline-block rounded-xl bg-cyan-600 px-5 py-3 font-semibold text-white"
           >
             Go to login
           </Link>
@@ -152,14 +155,11 @@ function CreateListing() {
         <div className="flex items-center justify-between">
           <Link
             to="/"
-            className="text-sm font-semibold text-indigo-600 hover:text-indigo-800"
+            className="text-sm font-semibold text-cyan-600 hover:text-cyan-700"
           >
             ← Back to marketplace
           </Link>
-          <Link to="/" className="flex items-center gap-2 text-sm font-bold text-slate-700 hover:text-indigo-600">
-            <img src="/logo.png" alt="MIT Mini Market Logo" className="h-6 w-6 object-contain" />
-            <span>MIT Mini Market</span>
-          </Link>
+          <Logo size="sm" />
         </div>
 
         <div className="mt-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-9">
@@ -355,7 +355,7 @@ function CreateListing() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-indigo-600 px-5 py-3 font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="w-full rounded-xl bg-cyan-600 px-5 py-3 font-semibold text-white transition hover:bg-cyan-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? "Publishing..." : "Publish listing"}
             </button>

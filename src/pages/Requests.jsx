@@ -1,3 +1,5 @@
+import Navbar from "../components/Navbar";
+import { INSTITUTION } from "../config/institution";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -217,7 +219,7 @@ export default function Requests() {
         );
       case "completed":
         return (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700 border border-indigo-200">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-50 px-3 py-1 text-xs font-bold text-cyan-700 border border-cyan-200">
             ✅ Deal Completed (Sold)
           </span>
         );
@@ -242,56 +244,7 @@ export default function Requests() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800">
-      {/* Top Navigation */}
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
-          <Link to="/" className="flex items-center gap-2 text-xl font-extrabold text-indigo-700">
-            <img src="/logo.png" alt="MIT Mini Market Logo" className="h-8 w-8 object-contain" />
-            <span>MIT Mini Market</span>
-          </Link>
-
-          <div className="flex items-center gap-3">
-            {user?.role === "admin" && (
-              <Link
-                to="/admin"
-                className="rounded-xl bg-purple-600 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-purple-700"
-              >
-                ⚡ Admin Panel
-              </Link>
-            )}
-            <Link
-              to="/"
-              className="rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold hover:bg-slate-100"
-            >
-              Marketplace
-            </Link>
-            <Link
-              to="/notifications"
-              className="relative rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold hover:bg-slate-100"
-              title="Notifications"
-            >
-              <span>🔔</span>
-              {unreadCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white shadow-xs">
-                  {unreadCount > 99 ? "99+" : unreadCount}
-                </span>
-              )}
-            </Link>
-            <Link
-              to="/chats"
-              className="rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold hover:bg-slate-100"
-            >
-              Messages
-            </Link>
-            <Link
-              to="/profile"
-              className="rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold hover:bg-slate-100"
-            >
-              Profile
-            </Link>
-          </div>
-        </nav>
-      </header>
+      <Navbar activePage="/requests" />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         {/* Page Header */}
@@ -307,7 +260,7 @@ export default function Requests() {
 
           <Link
             to="/create-listing"
-            className="inline-flex items-center justify-center rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+            className="inline-flex items-center justify-center rounded-xl bg-cyan-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-cyan-700"
           >
             + Post New Item
           </Link>
@@ -320,7 +273,7 @@ export default function Requests() {
             onClick={() => setTab("received")}
             className={`flex flex-1 sm:flex-none items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition ${
               currentTab === "received"
-                ? "bg-indigo-600 text-white shadow-sm"
+                ? "bg-cyan-600 text-white shadow-sm"
                 : "text-slate-600 hover:text-slate-900"
             }`}
           >
@@ -329,7 +282,7 @@ export default function Requests() {
               <span
                 className={`rounded-full px-2 py-0.5 text-xs font-bold ${
                   currentTab === "received"
-                    ? "bg-white text-indigo-700"
+                    ? "bg-white text-cyan-700"
                     : "bg-red-500 text-white"
                 }`}
               >
@@ -343,7 +296,7 @@ export default function Requests() {
             onClick={() => setTab("sent")}
             className={`flex flex-1 sm:flex-none items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition ${
               currentTab === "sent"
-                ? "bg-indigo-600 text-white shadow-sm"
+                ? "bg-cyan-600 text-white shadow-sm"
                 : "text-slate-600 hover:text-slate-900"
             }`}
           >
@@ -397,7 +350,7 @@ export default function Requests() {
               </p>
               <Link
                 to="/"
-                className="mt-5 inline-block rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+                className="mt-5 inline-block rounded-xl bg-cyan-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-cyan-700"
               >
                 Browse Marketplace
               </Link>
@@ -448,7 +401,7 @@ export default function Requests() {
 
                           <Link
                             to={`/products/${product?._id}`}
-                            className="mt-1 block font-bold text-slate-900 hover:text-indigo-600 text-lg"
+                            className="mt-1 block font-bold text-slate-900 hover:text-cyan-600 text-lg"
                           >
                             {product?.title || "Marketplace Product"}
                           </Link>
@@ -499,7 +452,7 @@ export default function Requests() {
                                     className="h-full w-full object-cover"
                                   />
                                 ) : (
-                                  <div className="flex h-full w-full items-center justify-center bg-indigo-600 text-xs font-bold text-white">
+                                  <div className="flex h-full w-full items-center justify-center bg-cyan-600 text-xs font-bold text-white">
                                     {getInitials(otherParty?.name)}
                                   </div>
                                 )}
@@ -518,7 +471,7 @@ export default function Requests() {
                             {otherParty?.phone && (
                               <a
                                 href={`tel:${otherParty.phone}`}
-                                className="text-xs text-indigo-600 hover:underline"
+                                className="text-xs text-cyan-600 hover:underline"
                               >
                                 📞 {otherParty.phone}
                               </a>
@@ -561,7 +514,7 @@ export default function Requests() {
                                   type="button"
                                   onClick={() => handleComplete(req._id)}
                                   disabled={actionLoadingId === req._id}
-                                  className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-50"
+                                  className="rounded-xl bg-cyan-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-cyan-700 disabled:opacity-50"
                                 >
                                   {actionLoadingId === req._id
                                     ? "Updating..."
@@ -619,7 +572,7 @@ export default function Requests() {
                           <button
                             type="button"
                             onClick={() => handleChat(product._id)}
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-2 text-xs font-semibold text-indigo-700 hover:bg-indigo-100"
+                            className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-200 bg-cyan-50 px-3 py-2 text-xs font-semibold text-cyan-700 hover:bg-indigo-100"
                           >
                             💬 Chat about Item
                           </button>

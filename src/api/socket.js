@@ -10,7 +10,9 @@ export const socket = io(SOCKET_URL, {
   autoConnect: false,
   auth: (callback) => {
     callback({
-      token: localStorage.getItem("mit_token"),
+      token:
+        localStorage.getItem("campus_token") ||
+        localStorage.getItem("mit_token"),
     });
   },
 });

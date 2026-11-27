@@ -12,17 +12,77 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
+  background-color: #f8fafc;
+  color: #0f172a;
 }
 
 button,
 input,
-select {
+select,
+textarea {
   font: inherit;
 }
 
 button,
 a {
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Custom Deep Navy & Electric Cyan Utility Highlights */
+.bg-navy-950 {
+  background-color: #060b17;
+}
+
+.bg-navy-900 {
+  background-color: #0a0f1d;
+}
+
+.bg-navy-800 {
+  background-color: #0f172a;
+}
+
+.border-navy-700 {
+  border-color: #1e293b;
+}
+
+.text-cyan-glow {
+  color: #22d3ee;
+  text-shadow: 0 0 12px rgba(6, 182, 212, 0.4);
+}
+
+.cyan-btn-gradient {
+  background: linear-gradient(135deg, #0891b2 0%, #0284c7 100%);
+  color: #ffffff;
+  transition: all 0.2s ease-in-out;
+}
+
+.cyan-btn-gradient:hover {
+  background: linear-gradient(135deg, #06b6d4 0%, #0ea5e9 100%);
+  box-shadow: 0 4px 14px rgba(6, 182, 212, 0.35);
+  transform: translateY(-1px);
+}
+
+.cyan-glow-box {
+  box-shadow: 0 0 25px rgba(6, 182, 212, 0.12);
+}
+
+/* Custom Scrollbar for Chat & Sliders */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
 }
